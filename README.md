@@ -1,44 +1,50 @@
-# Synchopate — Independent AI Systems Research
+# Synchopate
 
-We build continual post-deployment learning systems and CPU/hybrid inference software that run 26B–284B frontier models on commodity RAM without GPUs — backed by open-source code and SHA-256 verifiable execution logs.
+Independent AI systems research. We build software that lets deployed AI models keep learning on frozen base weights, and an open-source runtime that runs large open-weight models on standard CPUs without GPUs.
 
-- **Web & Benchmarks:** [synchopate.github.io](https://synchopate.github.io/) · **Darwin Deck (EN / IT):** [synchopate.github.io/darwin/](https://synchopate.github.io/darwin/) · **Contact:** `synchopate@gmail.com`
+- Website and benchmarks: [synchopate.github.io](https://synchopate.github.io/)
+- Darwin presentation in English and Italian: [synchopate.github.io/darwin/](https://synchopate.github.io/darwin/)
+- Contact: synchopate@gmail.com
 
 ---
 
-## Products & R&D Capabilities
+## What we build
 
-| System | Scope & Verified Public Evidence | Availability |
+| System | What it does | Availability |
 |---|---|---|
-| **`Synchopate Darwin`** | Continual post-deployment skill acquisition on 100% frozen base weights using `0.041%` (`21.68 MB` BF16) additive capacity. Public OOD-454 scorecard: [`darwin-ood454-scorecard`](https://github.com/synchopate/darwin-ood454-scorecard) | Proprietary core · Public SHA-256 scorecard |
-| **Post-Training & Domain Alignment** | Reasoning discipline, truncation suppression, and controlled policy calibration without destructive full retraining — demonstrated on [`Inkling-2-Mini Monza-RS v3`](https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF) (`93.0%` vs `78.0%` on 4K budget). | Proprietary R&D (available under NDA) |
-| **Ultra-Low-Bit MoE Compression** | Sensitivity-guided mixed-precision quantization fitting 26B–284B models into 16 / 32 / 64 GB RAM tiers ([CPU Fleet Benchmarks](https://synchopate.github.io/#benchmarks)). | Proprietary R&D (available under NDA) |
-| **`llama-modchip` Runtime** | Apache 2.0 CPU/hybrid engine (`v4.1.1` security release, `v4.1.0` portable binaries, `./modchip cluster` on `main`): [`synchopate/llama-modchip`](https://github.com/synchopate/llama-modchip) | Open Source (Apache 2.0) |
+| **Synchopate Darwin** | Teaches a deployed model new skills while keeping 100% of its base weights frozen, adding only 21.7 MB of auditable capacity. Public benchmark log: [darwin-ood454-scorecard](https://github.com/synchopate/darwin-ood454-scorecard). | Proprietary core, public verifiable scorecard |
+| **Post-training and alignment** | Reduces wasted reasoning loops and calibrates domain behavior without expensive full retraining. Public example: [Inkling-2-Mini Monza-RS v3](https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF), lifting 4,096-token enterprise completion from 78% to 93%. | Proprietary R&D, available under NDA |
+| **High-density model compression** | Compresses 26B to 284B Mixture-of-Experts models to fit inside standard 16, 32, and 64 GB RAM machines. See [CPU benchmarks](https://synchopate.github.io/#benchmarks). | Proprietary R&D, available under NDA |
+| **llama-modchip** | Open-source CPU and hybrid inference engine built on llama.cpp, including multi-node RAM pooling across standard LAN or SSH links. Repo: [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip). | Open source, Apache 2.0 |
 
 ---
 
-## Proof 1: Synchopate Darwin v7.1 (OOD-454)
+## Proof 1: Continual learning on frozen weights (Darwin v7.1)
 
-**Scorecard & Zero-Dependency Verifier:** [`synchopate/darwin-ood454-scorecard`](https://github.com/synchopate/darwin-ood454-scorecard) (`python3 verify_scorecard.py`)
+Tested on **OOD-454**, a public binary reverse-engineering benchmark of 454 unseen x86_64 and ARM64 binaries by Chandelkar 2026 ([arXiv:2612.12500](https://arxiv.org/abs/2612.12500), [HACKE-RC/rosetta](https://github.com/HACKE-RC/rosetta)). Every solution is graded strictly by compilation, differential fuzzing, and crash parity with no source code shown.
 
-Evaluated on **OOD-454** binary reverse engineering (Chandelkar 2026, [arXiv:2612.12500](https://arxiv.org/abs/2612.12500), [`HACKE-RC/rosetta`](https://github.com/HACKE-RC/rosetta)) under matched quantized GGUF 2-turn blind CEGAR (`16,384` ctx/slot, greedy `T=0`, zero ground-truth C code):
-
-| Model (Quantized GGUF) | Trainable Params & Scope | General-36 | OOD-454 Pass 1 | OOD-454 Retrial | Unique Programs (`219`) |
+| Model | Trainable parameters | General Knowledge (36 tasks) | Single-shot Pass 1 | 2-turn blind repair | Unique programs solved |
 |---|---|---:|---:|---:|---:|
-| **Monza Base** (Frozen) | `0` delta params (`26.4B` / `26.07B` GGUF) | `36/36` | `384/454` (84.58%) | `425/454` (93.61%) | `192/219` (87.67%) |
-| **Rosetta** (`rosetta-baseline-q5km`) | Rank-32 LoRA (`371.1M` / `1.41%` · 5,908 tasks + teacher) | `36/36` | **`397/454` (87.44%)** | `429/454` (94.49%) | `196/219` (89.50%) |
-| **Synchopate Darwin v7.1** | **100% frozen base + `10.84M` (`0.041%` / `21.68 MB` BF16)** · 952 clean tasks, zero teacher | **`36/36`** | `383/454` (84.36%) | **`434/454` (95.59%)** | **`200/219` (91.32%)** |
+| **Monza Base** (frozen) | 0 | 36/36 | 384/454 (84.6%) | 425/454 (93.6%) | 192/219 (87.7%) |
+| **Rosetta** (specialized LoRA RL) | 371.1M (1.41%, trained on 5,908 tasks + teacher) | 36/36 | **397/454 (87.4%)** | 429/454 (94.5%) | 196/219 (89.5%) |
+| **Synchopate Darwin v7.1** | **10.8M (0.041% / 21.7 MB, 952 tasks, no teacher)** | **36/36** | 383/454 (84.4%) | **434/454 (95.6%)** | **200/219 (91.3%)** |
 
-- **Statistical parity & stability:** `434/454` vs Rosetta `429/454` (`-20%` errors, McNemar `p = 0.3593`; `p = 0.0784` vs Base) at **`34.2x` fewer trainable parameters** than Rosetta LoRA (`~2,434x` vs full-weight RL), with `100%` (`60/60`) `crash_parity`, `96.11%` (`173/180`) `arm64_cross_isa`, and `0` Turn-0 regressions. Rosetta leads single-shot Pass 1 (`397` vs `383`, `p = 0.0980`) and reports `95.59%` unquantized at 3-turn repair.
-- **4-Wave Disjoint Streaming (`W1 → W4`):** Zero cross-wave overlap (max Jaccard `0.2239`). Darwin won **3-for-3** on unseen post-consolidation waves (`324/340` vs `319/340`, `p = 0.3323`; `+1` vs static v7.1 `p = 1.0000`; on Wave 4 Base scored `103` vs Darwin `101`), lifting Pass 1 to `390/454` with `36/36` General Knowledge across all 4 checkpoints.
+- **Honest trade-off:** 434 vs 429 is statistical parity (McNemar p = 0.3593) with 34x fewer trainable parameters than Rosetta LoRA and zero regressions on Pass-1 answers. Rosetta still leads single-shot Pass 1 (397 vs 383) and reports 95.6% unquantized with 3 repair turns.
+- **4-wave continual streaming:** Across 4 strictly disjoint waves with zero task overlap, Darwin beat quantized Rosetta on all 3 unseen post-cycle waves (324/340 vs 319/340, p = 0.3323; on Wave 4 Base scored 103 vs Darwin 101), lifted Pass 1 from 383 to 390/454, and kept 36/36 on General Knowledge at every checkpoint.
+- **Verify locally:** Clone [synchopate/darwin-ood454-scorecard](https://github.com/synchopate/darwin-ood454-scorecard) and run `python3 verify_scorecard.py`.
 
 ---
 
-## Proof 2: `llama-modchip` (`v4.1.1` + Multi-Node Cluster on `main`)
+## Proof 2: Frontier models on CPUs without GPUs (llama-modchip)
 
-**Repository:** [`synchopate/llama-modchip`](https://github.com/synchopate/llama-modchip) · **Release:** [`v4.1.1`](https://github.com/synchopate/llama-modchip/releases/tag/v4.1.1) · **Cluster Guide:** [`docs/MULTI_NODE_CLUSTER.md`](https://github.com/synchopate/llama-modchip/blob/main/docs/MULTI_NODE_CLUSTER.md)
+**Repository:** [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip) | **Latest release:** [v4.1.1](https://github.com/synchopate/llama-modchip/releases/tag/v4.1.1) | **Cluster guide:** [Multi-Node Cluster](https://github.com/synchopate/llama-modchip/blob/main/docs/MULTI_NODE_CLUSTER.md)
 
-- **Hardened `v4.1.1` Runtime (`v4.1.0` portable binaries):** Fail-closed SSE gateway auth, sanitized GGUF launchers, `trust_remote_code=False` AST gate, and pinned `install.sh` commit bootstrap.
-- **`Qwen4-35B-A3B` & `GLM-5.3-Flash 194B` on Zen 5 (0 GPU, `Swap=0`):** `Qwen4 Q8-Smart + MXFP4` (`85.33%` MMLU, `6.0275` PPL) reaches `25.95 wTG / 33.77 coding t/s` (`MaxQ-16GB + SF1Bit + SealKV` up to `46.74 t/s`); `GLM-5.3-Flash 194B` (`70.38 GiB`) reaches `9.41 wTG / 11.43 coding t/s` (`12.09` with opt-in `MODCHIP_SLIM_TRUNK=1`).
-- **`Qwen3.8`, `DeepSeek-V4 284B`, `Nemotron` & `Unlimited-SVG`:** `Qwen3.8 176.5B` runs at `15.64 agg / 22.00 W1 t/s` in cold 60 GiB cgroup (`pgsteal=0`); [`Monza-RS v3`](https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF) (`14.34 GiB`, Apache 2.0) hits `227.43 pp512 / 13.87 tg128` (`-t 8 -lm none`); opt-in security [`Nemotron-3.5-Super-VL-120B`](https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-MaxQ-64GB-Abliterated-GGUF) (`54.27 GiB`, `100%` std `ggml`) hits `9.8–13.4` tg (`14.7` peak); [`Unlimited-SVG 3.34B`](https://huggingface.co/Synchopate/Unlimited-SVG-GGUF) hits `85–100 t/s` CPU (`2.99 GiB` w/ mmproj).
-- **Multi-Node Cluster (`./modchip cluster` on `main`):** Pools RAM over 1 Gbps LAN or SSH tunnels (`-sm layer` w/ coordinator pinning, `-sm tensor` w/ negotiated AllReduce, mutual HMAC-SHA256 auth, remote `GGML_OP_CUSTOM` blocked).
+All CPU numbers below were measured on a single 16-core AMD Zen 5 processor with zero GPUs and zero swap:
+
+- **Qwen4 35B:** 26 to 34 tokens/s in high-precision mode (up to 46.7 tokens/s in compact 16 GB mode).
+- **Qwen3.8 176B:** 15.6 to 22.0 tokens/s inside a strict 60 GB cold memory limit with zero swap and zero page reclaim.
+- **GLM-5.3 194B:** 9.4 to 11.4 tokens/s on CPU (up to 12.1 tokens/s with optional on-load trunk compression).
+- **Nemotron 120B Vision (opt-in security build):** 9.8 to 13.4 tokens/s on CPU (14.7 peak) in standard 54.3 GB GGUF format, drop-in compatible with stock llama.cpp.
+- **Inkling-2-Mini Monza-RS v3 (14.3 GB, Apache 2.0):** 227 tokens/s prompt processing and 13.9 tokens/s generation on CPU.
+- **Unlimited-SVG 3.3B (vision-to-SVG):** 85 to 100 tokens/s on CPU in under 3 GB.
+- **Multi-node clustering (on main):** Pool system RAM across standard 1 Gbps LAN or SSH tunnels with mutual HMAC authentication and fail-closed security defaults.
