@@ -1,26 +1,23 @@
 # Paolo Colombo (Synchopate)
 
-Personal independent AI systems research by **Paolo Colombo**. I build two things: **Synchopate Darwin**, a system for continual post-deployment learning on frozen base weights, and **llama-modchip**, an open-source Apache 2.0 runtime that runs large open-weight language models on standard CPUs without GPUs.
+I am **Paolo Colombo**. I have led global cybersecurity and offensive and defensive operations for more than 20 years, and I still build AI systems myself, close to the metal.
 
-*Personal project disclaimer: Synchopate is an independent personal research project conducted outside working hours. Opinions, benchmarks, and code here are strictly my own and are not affiliated with or endorsed by my employer.*
+**Synchopate** is my independent personal research lab. It is run outside working hours and is not affiliated with or endorsed by my employer. I work on one stack, in four layers.
+
+- **Security agents and cognitive memory.** Multi-agent systems for code auditing, vulnerability discovery and exploitability verification, backed by a local-first cognitive memory layer, Crystalline. Public results: UC Berkeley CyberGym, [89.6% pass@1](https://github.com/synchopate/cybergym-logos), and ARC-AGI-3, [97.69% on the public set](https://github.com/synchopate/arc-agi-crystalline).
+- **Continual learning on frozen weights.** Darwin v7.1 learns after deployment with 10.8M additive parameters, 21.7 MB, on a 26.4B base that stays 100% frozen. On OOD-454 it reached 434/454 in blind repair against 429/454 for Rosetta, a rank-32 LoRA GRPO specialist. Statistical parity, p = 0.3593, and 36/36 on general capability. [Scorecard and SHA-256 verifier](https://github.com/synchopate/darwin-ood454-scorecard). Weights and code are private.
+- **Model engineering and compression.** Monza behavioral post-training and MaxQ extreme quantization, published as 17 verifiable GGUF checkpoints on [Hugging Face](https://huggingface.co/Synchopate).
+- **Open-source CPU runtime.** [llama-modchip v4.2.0](https://github.com/synchopate/llama-modchip), Apache 2.0, 1,493+ stars. It runs sparse MoE models from 3B to 763B on standard CPUs with 16 to 64 GB of RAM.
+
+*Synchopate is an independent personal project. The opinions, benchmarks and code here are mine alone.*
 
 - Website and benchmarks: [synchopate.github.io](https://synchopate.github.io/)
 - Darwin interactive overview (English and Italian): [synchopate.github.io/darwin/](https://synchopate.github.io/darwin/)
 - Darwin verifiable benchmark scorecard: [synchopate/darwin-ood454-scorecard](https://github.com/synchopate/darwin-ood454-scorecard)
 - Open-source CPU runtime: [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip)
 - Public model checkpoints: [huggingface.co/Synchopate](https://huggingface.co/Synchopate)
+- LinkedIn: [linkedin.com/in/paolocolombo](https://www.linkedin.com/in/paolocolombo)
 - Contact: synchopate@gmail.com
-
----
-
-## Core Research Tracks
-
-| Track | What it does | Public verifiable evidence | License / Access |
-|---|---|---|---|
-| **Synchopate Darwin** | Teaches a deployed model new technical skills while keeping 100% of its base weights frozen, using 21.7 MB of auditable additive capacity (0.041% of a 26.4B base). | Per-task logs, SHA-256 manifest, and zero-dependency verifier: [darwin-ood454-scorecard](https://github.com/synchopate/darwin-ood454-scorecard) | Public scorecard; proprietary core |
-| **llama-modchip** | Open-source CPU and hybrid inference runtime on `llama.cpp` (`v4.2.0`, 1,493+ stars) with 0-GPU CPU-RAM MoE cache, `RouteCrack 2.0`, `SF1Bit`, `SealKV`, and multi-node RAM pooling. | Source patches, CI-tested portable Linux binaries, paper PDF, and JSON benchmarks: [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip) | Open source (Apache 2.0) |
-
-Alongside these two tracks, I publish open quantized and post-trained GGUF checkpoints on [Hugging Face](https://huggingface.co/Synchopate) (including Apache 2.0 [Inkling-2-Mini Monza-RS v3](https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF), [Qwen4-35B-A3B](https://huggingface.co/Synchopate/Qwen4-35B-A3B-MaxQ-GGUF), [Qwen3.8-176B](https://huggingface.co/Synchopate/Qwen3.8-Flash-Next-MaxQ-64GB-GGUF), and [Nemotron-30B](https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-30B-A3B-MaxQ-16GB-GGUF)) so anyone can inspect and reproduce the resulting model behavior and perplexity/KLD numbers directly.
 
 ---
 
