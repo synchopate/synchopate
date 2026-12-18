@@ -37,9 +37,11 @@ Tested on **OOD-454**, a public binary reverse-engineering benchmark of 454 unse
 
 ## Proof 2: Frontier models on CPUs without GPUs (llama-modchip)
 
-**Repository:** [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip) | **Latest release:** [v4.1.1](https://github.com/synchopate/llama-modchip/releases/tag/v4.1.1) | **Cluster guide:** [Multi-Node Cluster](https://github.com/synchopate/llama-modchip/blob/main/docs/MULTI_NODE_CLUSTER.md)
+**Repository:** [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip) | **Latest release:** [v4.2.0](https://github.com/synchopate/llama-modchip/releases/tag/v4.2.0) | **Cluster guide:** [Multi-Node Cluster](https://github.com/synchopate/llama-modchip/blob/main/docs/MULTI_NODE_CLUSTER.md)
 
 All CPU numbers below were measured on a single 16-core AMD Zen 5 processor with zero GPUs and zero swap:
+
+- **DeepSeek-V4.1-Flash-1214 (763.2B, 213.45 GiB on disk):** 5.87 tokens/s warm (6.88 peak, 95.51% cache hit rate, 61.57 GiB peak RAM) with zero-RAM RouteCrack 2.0, and up to 6.44 tokens/s warm (8.16 peak, 59.08 GiB peak RAM, 100% bit-exact SHA-256 parity) with DSpark + SF1Bit via the new v4.2.0 0-GPU CPU-RAM MoE Cache.
 
 - **Qwen4 35B:** 26 to 34 tokens/s in high-precision mode (up to 46.7 tokens/s in compact 16 GB mode).
 - **Qwen3.8 176B:** 15.6 to 22.0 tokens/s inside a strict 60 GB cold memory limit with zero swap and zero page reclaim.
@@ -47,4 +49,4 @@ All CPU numbers below were measured on a single 16-core AMD Zen 5 processor with
 - **Nemotron 120B Vision (opt-in security build):** 9.8 to 13.4 tokens/s on CPU (14.7 peak) in standard 54.3 GB GGUF format, drop-in compatible with stock llama.cpp.
 - **Inkling-2-Mini Monza-RS v3 (14.3 GB, Apache 2.0):** 227 tokens/s prompt processing and 13.9 tokens/s generation on CPU.
 - **Unlimited-SVG 3.3B (vision-to-SVG):** 85 to 100 tokens/s on CPU in under 3 GB.
-- **Multi-node clustering (on main):** Pool system RAM across standard 1 Gbps LAN or SSH tunnels with mutual HMAC authentication and fail-closed security defaults.
+- **Multi-node clustering (included in v4.2.0):** Pool system RAM across standard 1 Gbps LAN or SSH tunnels with mutual HMAC authentication and fail-closed security defaults.
