@@ -1,21 +1,26 @@
-# Synchopate
+# Paolo Colombo (Synchopate)
 
-Independent AI systems research. We build software that lets deployed AI models keep learning on frozen base weights, and an open-source runtime that runs large open-weight models on standard CPUs without GPUs.
+Personal independent AI systems research by **Paolo Colombo**. I build two things: **Synchopate Darwin**, a system for continual post-deployment learning on frozen base weights, and **llama-modchip**, an open-source Apache 2.0 runtime that runs large open-weight language models on standard CPUs without GPUs.
+
+*Personal project disclaimer: Synchopate is an independent personal research project conducted outside working hours. Opinions, benchmarks, and code here are strictly my own and are not affiliated with or endorsed by my employer.*
 
 - Website and benchmarks: [synchopate.github.io](https://synchopate.github.io/)
-- Darwin presentation in English and Italian: [synchopate.github.io/darwin/](https://synchopate.github.io/darwin/)
+- Darwin interactive overview (English and Italian): [synchopate.github.io/darwin/](https://synchopate.github.io/darwin/)
+- Darwin verifiable benchmark scorecard: [synchopate/darwin-ood454-scorecard](https://github.com/synchopate/darwin-ood454-scorecard)
+- Open-source CPU runtime: [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip)
+- Public model checkpoints: [huggingface.co/Synchopate](https://huggingface.co/Synchopate)
 - Contact: synchopate@gmail.com
 
 ---
 
-## What we build
+## Core Research Tracks
 
-| System | What it does | Availability |
-|---|---|---|
-| **Synchopate Darwin** | Teaches a deployed model new skills while keeping 100% of its base weights frozen, adding only 21.7 MB of auditable capacity. Public benchmark log: [darwin-ood454-scorecard](https://github.com/synchopate/darwin-ood454-scorecard). | Proprietary core, public verifiable scorecard |
-| **Post-training and alignment** | Reduces wasted reasoning loops and calibrates domain behavior without expensive full retraining. Public example: [Inkling-2-Mini Monza-RS v3](https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF), lifting 4,096-token enterprise completion from 78% to 93%. | Proprietary R&D, available under NDA |
-| **High-density model compression** | Compresses 26B to 284B Mixture-of-Experts models to fit inside standard 16, 32, and 64 GB RAM machines. See [CPU benchmarks](https://synchopate.github.io/#benchmarks). | Proprietary R&D, available under NDA |
-| **llama-modchip** | Open-source CPU and hybrid inference engine built on llama.cpp, including multi-node RAM pooling across standard LAN or SSH links. Repo: [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip). | Open source, Apache 2.0 |
+| Track | What it does | Public verifiable evidence | License / Access |
+|---|---|---|---|
+| **Synchopate Darwin** | Teaches a deployed model new technical skills while keeping 100% of its base weights frozen, using 21.7 MB of auditable additive capacity (0.041% of a 26.4B base). | Per-task logs, SHA-256 manifest, and zero-dependency verifier: [darwin-ood454-scorecard](https://github.com/synchopate/darwin-ood454-scorecard) | Public scorecard; proprietary core |
+| **llama-modchip** | Open-source CPU and hybrid inference runtime on `llama.cpp` (`v4.2.0`, 1,493+ stars) with 0-GPU CPU-RAM MoE cache, `RouteCrack 2.0`, `SF1Bit`, `SealKV`, and multi-node RAM pooling. | Source patches, CI-tested portable Linux binaries, paper PDF, and JSON benchmarks: [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip) | Open source (Apache 2.0) |
+
+Alongside these two tracks, I publish open quantized and post-trained GGUF checkpoints on [Hugging Face](https://huggingface.co/Synchopate) (including Apache 2.0 [Inkling-2-Mini Monza-RS v3](https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF), [Qwen4-35B-A3B](https://huggingface.co/Synchopate/Qwen4-35B-A3B-MaxQ-GGUF), [Qwen3.8-176B](https://huggingface.co/Synchopate/Qwen3.8-Flash-Next-MaxQ-64GB-GGUF), and [Nemotron-30B](https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-30B-A3B-MaxQ-16GB-GGUF)) so anyone can inspect and reproduce the resulting model behavior and perplexity/KLD numbers directly.
 
 ---
 
@@ -35,18 +40,16 @@ Tested on **OOD-454**, a public binary reverse-engineering benchmark of 454 unse
 
 ---
 
-## Proof 2: Frontier models on CPUs without GPUs (llama-modchip)
+## Proof 2: Frontier models on CPUs without GPUs (llama-modchip v4.2.0)
 
-**Repository:** [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip) | **Latest release:** [v4.2.0](https://github.com/synchopate/llama-modchip/releases/tag/v4.2.0) | **Cluster guide:** [Multi-Node Cluster](https://github.com/synchopate/llama-modchip/blob/main/docs/MULTI_NODE_CLUSTER.md)
+**Repository:** [synchopate/llama-modchip](https://github.com/synchopate/llama-modchip) | **Latest release:** [v4.2.0](https://github.com/synchopate/llama-modchip/releases/tag/v4.2.0) | **Methodology:** [Benchmark Methodology](https://github.com/synchopate/llama-modchip/blob/main/docs/BENCHMARK_METHODOLOGY.md) | **Cluster guide:** [Multi-Node Cluster](https://github.com/synchopate/llama-modchip/blob/main/docs/MULTI_NODE_CLUSTER.md)
 
-All CPU numbers below were measured on a single 16-core AMD Zen 5 processor with zero GPUs and zero swap:
+All single-user CPU numbers below were measured on one 16-core AMD Zen 5 processor with zero GPUs and zero swap:
 
-- **DeepSeek-V4.1-Flash-1214 (763.2B, 213.45 GiB on disk):** 5.87 tokens/s warm (6.88 peak, 95.51% cache hit rate, 61.57 GiB peak RAM) with zero-RAM RouteCrack 2.0, and up to 6.44 tokens/s warm (8.16 peak, 59.08 GiB peak RAM, 100% bit-exact SHA-256 parity) with DSpark + SF1Bit via the new v4.2.0 0-GPU CPU-RAM MoE Cache.
-
+- **DeepSeek-V4.1-Flash-1214 (763.2B, 213.45 GiB on disk):** 5.87 tokens/s warm (6.88 peak, 95.51% cache hit rate, 61.57 GiB peak RAM) with zero-RAM RouteCrack 2.0, and up to 6.44 tokens/s warm (8.16 peak, 59.08 GiB peak RAM, 100% bit-exact SHA-256 parity) with DSpark + SF1Bit via the v4.2.0 0-GPU CPU-RAM MoE Cache.
 - **Qwen4 35B:** 26 to 34 tokens/s in high-precision mode (up to 46.7 tokens/s in compact 16 GB mode).
 - **Qwen3.8 176B:** 15.6 to 22.0 tokens/s inside a strict 60 GB cold memory limit with zero swap and zero page reclaim.
 - **GLM-5.3 194B:** 9.4 to 11.4 tokens/s on CPU (up to 12.1 tokens/s with optional on-load trunk compression).
-- **Nemotron 120B Vision (opt-in security build):** 9.8 to 13.4 tokens/s on CPU (14.7 peak) in standard 54.3 GB GGUF format, drop-in compatible with stock llama.cpp.
 - **Inkling-2-Mini Monza-RS v3 (14.3 GB, Apache 2.0):** 227 tokens/s prompt processing and 13.9 tokens/s generation on CPU.
 - **Unlimited-SVG 3.3B (vision-to-SVG):** 85 to 100 tokens/s on CPU in under 3 GB.
 - **Multi-node clustering (included in v4.2.0):** Pool system RAM across standard 1 Gbps LAN or SSH tunnels with mutual HMAC authentication and fail-closed security defaults.
